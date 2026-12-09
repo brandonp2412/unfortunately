@@ -1,8 +1,37 @@
 import csv
 from pathlib import Path
 
-from create_legacy_review_template import REVIEW_FIELDS
 from validate_legacy_review import validate
+
+REVIEW_FIELDS = [
+    "year",
+    "search_result_number",
+    "era_citation",
+    "case_name",
+    "decision_date",
+    "pdf_url",
+    "document_category",
+    "included_in_merits_denominator",
+    "final_outcome",
+    "dismissal_reason_alleged",
+    "serious_misconduct_alleged",
+    "era_confirmed_conduct",
+    "era_confirmed_serious_misconduct",
+    "dismissal_substantively_justified",
+    "dismissal_procedurally_justified",
+    "contributory_conduct_found_s124",
+    "contribution_percentage",
+    "remedies_awarded",
+    "supporting_quote_or_paragraph",
+    "duplicate_of",
+    "exclusion_reason",
+    "confidence",
+    "manual_review_status",
+    "manual_review_notes",
+    "second_review_required",
+    "second_review_status",
+    "second_review_notes",
+]
 
 
 def write_csv(path: Path, fields, rows):
