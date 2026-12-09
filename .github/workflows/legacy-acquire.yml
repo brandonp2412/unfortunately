@@ -125,6 +125,7 @@ jobs:
           for year in $(seq 2010 2019); do
             git add "years/$year/output/initial_extraction.csv" "years/$year/output/${year}_review_dossier.csv"
           done
+          if git diff --cached --quiet; then echo "Corpus unchanged"; exit 0; fi
           git commit -m "Acquire 2010-2019 ERA review corpus"
           gh auth setup-git
           git pull --rebase origin "${GITHUB_REF_NAME}"
